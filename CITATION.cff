@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this model or build on the design study, please cite it as below."
+title: "Weighing the vacuum: a Lifshitz-theory design study of electrically switchable Casimir cavity stacks"
+type: software
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+authors:
+  - family-names: Chaffey
+    given-names: Paul
+    email: paul.chaffey@gmail.com
+abstract: >-
+  A feasibility study of an experiment to test whether vacuum energy
+  gravitates, by weighing a wafer stack of electrically switched nanometre
+  Casimir cavities. A zero-temperature Lifshitz model for gold, intrinsic and
+  gate-doped silicon, and graphene, validated against twelve closed-form and
+  published checks, gives a best-case switched weight of 3.7e-18 N on a 13 kg
+  sample. The gate's own field energy is 10^3 to 10^5 times larger than the
+  Casimir signal, so the measurement has to be an energy-bookkeeping one, using
+  the near-d^-2 gap scaling of the switched Casimir energy as its handle.
+keywords:
+  - Casimir effect
+  - Lifshitz theory
+  - vacuum energy
+  - equivalence principle
+  - gravity
+  - van der Waals forces
+  - graphene
+  - silicon
+  - precision measurement
