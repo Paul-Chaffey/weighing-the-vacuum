@@ -72,18 +72,22 @@ def main():
              f"Sphere R = {RADIUS*1e6:.1f} um, Si membrane {MEMBRANE*1e6:.0f} um, T = 0, PFA.", "",
              "| run | n (cm^-3) | z (nm) | F dark (pN) | dF model (pN) | dF/F | dF measured (pN) | model - measured |",
              "|---|---|---|---|---|---|---|---|"]
+    worst = (0.0, None, None)
     for run, (n, _p) in RUNS.items():
         meas = dict(map(tuple, data.get(run, np.empty((0, 2)))))
-        for z_nm in (102, 150, 200, 300):
+        for z_nm in sorted(meas) if meas else (102, 150, 200, 300):
             z = z_nm * 1e-9
             f0 = L.sphere_plate_force(M.GOLD, DARK, z, RADIUS)
             df = delta_force(n, z)
             m = meas.get(float(z_nm))
             ms = f"{m:.2f}" if m is not None else "n/a"
             diff = f"{df*1e12 - m:+.2f}" if m is not None else ""
-            lines.append(f"| {run} | {n:.1e} | {z_nm} | {f0*1e12:.1f} | {df*1e12:.2f} | "
+            if m is not None and abs(df * 1e12 - m) > worst[0]:
+                worst = (abs(df * 1e12 - m), run, z_nm)
+            lines.append(f"| {run} | {n:.1e} | {z_nm:.0f} | {f0*1e12:.1f} | {df*1e12:.2f} | "
                          f"{df/f0*100:.1f}% | {ms} | {diff} |")
-    lines += ["", "Measured values digitised from Fig. 5 of Phys. Rev. B 76, 035338 (2007); "
+    lines += ["", f"Largest model-data difference: {worst[0]:.2f} pN (run {worst[1]}, z = {worst[2]:.0f} nm).",
+              "", "Measured values digitised from Fig. 5 of Phys. Rev. B 76, 035338 (2007); "
               "run a's data are not legible in the arXiv figure. The paper's 95% experimental "
               "error at 100 nm is 10-20%."]
     (OUT / "chen2007.md").write_text("\n".join(lines) + "\n")

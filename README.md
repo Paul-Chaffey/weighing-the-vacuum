@@ -29,8 +29,8 @@ leaves, and pick out the Casimir term from how it scales with gap size.
 The same model, applied to the gold-sphere-against-silicon-membrane experiment of
 Chen, Klimchitskaya, Mostepanenko and Mohideen (Phys. Rev. B 76, 035338 (2007)),
 reproduces their measured change in Casimir force when laser light switches the
-membrane's carrier density. The model and the data differ by at most 0.24 pN; the
-experimental error at 100 nm is 0.3–0.4 pN.
+membrane's carrier density. The model and the data differ by at most 0.32 pN (run c at 125 nm), comparable
+to the 0.3–0.4 pN experimental error at 100 nm.
 
 ![Model vs measured force change, Au sphere vs Si membrane](results/chen2007_comparison.png)
 
