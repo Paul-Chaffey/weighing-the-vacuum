@@ -135,6 +135,30 @@ def eps_silicon(n_cm3: float = 0.0, mobility_cm2: float = 100.0):
     return eps
 
 
+# Photo-excited silicon: equal densities of electrons and holes, each with its own
+# Drude term (Chen, Klimchitskaya, Mostepanenko & Mohideen, Phys. Rev. B 76,
+# 035338 (2007), eqs. 14-15): m*_e = 0.2588 m_e, m*_p = 0.2063 m_e,
+# gamma_e = 1.8e13 rad/s, gamma_p = 5.0e12 rad/s.
+_PX_CARRIERS = ((0.2588, 1.8e13), (0.2063, 5.0e12))
+
+
+def eps_silicon_photoexcited(n_cm3: float):
+    """Silicon with n (cm^-3) optically excited electron-hole pairs."""
+    n = n_cm3 * 1e6
+    base = eps_silicon(0.0)
+    terms = [(n * E_CHARGE**2 / (EPS0 * m * M_E), g) for m, g in _PX_CARRIERS]
+
+    def eps(xi):
+        xi = np.asarray(xi, float)
+        out = base(xi)
+        if n > 0:
+            for wp2, g in terms:
+                out = out + wp2 / (xi * (xi + g))
+        return out
+
+    return eps
+
+
 def si_plasma_energy_ev(n_cm3: float) -> float:
     """Free-carrier plasma energy hbar*wp in eV (in vacuum, no background screening)."""
     wp = np.sqrt(n_cm3 * 1e6 * E_CHARGE**2 / (EPS0 * SI_MSTAR))

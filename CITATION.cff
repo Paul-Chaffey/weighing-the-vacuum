@@ -13,8 +13,8 @@ abstract: >-
   A feasibility study of an experiment to test whether vacuum energy
   gravitates, by weighing a wafer stack of electrically switched nanometre
   Casimir cavities. A zero-temperature Lifshitz model for gold, intrinsic and
-  gate-doped silicon, and graphene, validated against twelve closed-form and
-  published checks, gives a best-case switched weight of 3.7e-18 N on a 13 kg
+  gate-doped silicon, and graphene, validated against thirteen checks (closed-form limits,
+  published calculations and a published force measurement), gives a best-case switched weight of 3.7e-18 N on a 13 kg
   sample. The gate's own field energy is 10^3 to 10^5 times larger than the
   Casimir signal, so the measurement has to be an energy-bookkeeping one, using
   the near-d^-2 gap scaling of the switched Casimir energy as its handle.

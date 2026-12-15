@@ -13,3 +13,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python validate.py
       - run: python study.py
+      - run: python chen2007.py

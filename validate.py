@@ -59,6 +59,18 @@ check("graphene vs ideal mirror, E/E_ideal at 100 nm",
       L.energy_per_area(M.graphene(0.0), M.IdealMirror(), 100e-9) / L.ideal_energy(100e-9), 0.026, 5e-2)
 
 # 7. Literature comparisons (looser: model and data differ between papers).
+# 7. Experiment: Au sphere vs Si membrane whose carriers are switched by light
+#    (Chen, Klimchitskaya, Mostepanenko & Mohideen, Phys. Rev. B 76, 035338 (2007)).
+#    Run b, n = 2.0e19 cm^-3, force change at z = 102 nm digitised from their Fig. 5
+#    (data/chen2007_fig5_digitised.csv). Their 95% experimental error there is 10-20%.
+_R, _T = 197.8e-6 / 2, 4e-6
+_dark = M.Bulk(M.eps_silicon(0.0), "Si dark", _T)
+_lit = M.Bulk(M.eps_silicon_photoexcited(2.0e19), "Si lit", _T)
+check("Au sphere vs light-switched Si, dF at 102 nm, pN (Chen 2007 run b)",
+      (L.sphere_plate_force(M.GOLD, _lit, 102e-9, _R) - L.sphere_plate_force(M.GOLD, _dark, 102e-9, _R)) * 1e12,
+      -2.99, 0.20)
+
+
 def check_range(name, got, lo, hi):
     ok = lo <= got <= hi
     print(f"[{'PASS' if ok else 'FAIL'}] {name}: {got:.3g}  (literature range {lo:.2g} to {hi:.2g})")

@@ -1,0 +1,28 @@
+# Measured Casimir force difference (light on minus light off) between a gold-coated
+# sphere (R = 98.9 um) and a 4 um Si membrane, from Fig. 5(b) and 5(c) of
+#   F. Chen, G. L. Klimchitskaya, V. M. Mostepanenko and U. Mohideen,
+#   "Control of the Casimir force by the modification of dielectric properties with light",
+#   Phys. Rev. B 76, 035338 (2007), arXiv:0707.4390.
+# Digitised by pixel analysis of figIr-5.gif in the arXiv source (centre of the thick
+# data trace, median over 5 pixel columns). Reading precision about +-0.05 pN.
+# The paper's 95% experimental error at 100 nm is 10-20% (about 0.3-0.4 pN).
+# run: b = 8.5 mW absorbed, n = 2.0e19 cm^-3; c = 4.7 mW absorbed, n = 1.4e19 cm^-3
+run,n_cm3,z_nm,dF_pN
+b,2.0e19,102,-2.99
+b,2.0e19,110,-2.66
+b,2.0e19,125,-2.06
+b,2.0e19,150,-1.54
+b,2.0e19,175,-1.29
+b,2.0e19,200,-0.91
+b,2.0e19,250,-0.60
+b,2.0e19,300,-0.30
+b,2.0e19,400,-0.33
+c,1.4e19,102,-2.71
+c,1.4e19,110,-2.50
+c,1.4e19,125,-2.13
+c,1.4e19,150,-1.36
+c,1.4e19,175,-1.00
+c,1.4e19,200,-0.73
+c,1.4e19,250,-0.41
+c,1.4e19,300,-0.58
+c,1.4e19,400,-0.02

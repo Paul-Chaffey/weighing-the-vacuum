@@ -104,3 +104,11 @@ def hamaker_constant(material, xi_lo: float = 1e9, xi_hi: float = 1e20, n: int =
     eps = material.eps(xi)
     delta = (eps - 1.0) / (eps + 1.0)
     return 3.0 * HBAR / (4.0 * np.pi) * np.sum(w * _li3(delta**2))
+
+
+def sphere_plate_force(sphere, plate, z, radius, n=400):
+    """Force (N, negative = attractive) between a sphere and a plate at closest
+    separation z, by the proximity-force approximation F = 2 pi R E_pp(z).
+    Valid for z << R; the error is of order z/R."""
+    return 2.0 * np.pi * radius * energy_per_area(sphere, plate, z, n=n)
+

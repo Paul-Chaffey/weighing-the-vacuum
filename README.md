@@ -24,6 +24,21 @@ energy, so the experiment cannot weigh the Casimir energy directly. It must
 compare the weight change with the metered electrical energy and the heat that
 leaves, and pick out the Casimir term from how it scales with gap size.
 
+## Comparison with experiment
+
+The same model, applied to the gold-sphere-against-silicon-membrane experiment of
+Chen, Klimchitskaya, Mostepanenko and Mohideen (Phys. Rev. B 76, 035338 (2007)),
+reproduces their measured change in Casimir force when laser light switches the
+membrane's carrier density. The model and the data differ by at most 0.24 pN; the
+experimental error at 100 nm is 0.3–0.4 pN.
+
+![Model vs measured force change, Au sphere vs Si membrane](results/chen2007_comparison.png)
+
+In that geometry the light changes the total force by 3–4% at 100 nm, rising to
+about 10% at 300 nm. This tests the silicon and gold dielectric models at 100–300 nm;
+the cavity-stack predictions at 5–10 nm use the same models at smaller gaps, where
+higher-frequency response dominates and no measurement yet exists.
+
 Casimir cavities store at most 10⁻¹⁶ to 10⁻¹⁸ of their own hardware mass as
 negative energy, so they cannot be a net source of negative mass.
 
@@ -33,11 +48,12 @@ Needs Python 3.10 or later.
 
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python validate.py   # twelve checks against closed-form and published results (~5 s)
+.venv/bin/python validate.py   # thirteen checks against closed-form, published and measured results (~5 s)
 .venv/bin/python study.py      # figures and the signal budget into results/ (~15 s)
+.venv/bin/python chen2007.py   # model vs the 2007 sphere–membrane experiment (~6 s)
 ```
 
-`validate.py` exits non-zero if any check fails. GitHub Actions runs both scripts on every push.
+`validate.py` exits non-zero if any check fails. GitHub Actions runs all three scripts on every push.
 
 ## Repository layout
 
@@ -46,7 +62,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 | `casimir/lifshitz.py` | T = 0 Lifshitz energy, force and Hamaker constant |
 | `casimir/materials.py` | ε(iξ) for Au, Si (intrinsic and gated) and graphene σ(iξ); half-space, slab and 2D-sheet reflection |
 | `casimir/budget.py` | `StackDesign`: wafer-stack signal budget and gate field energy |
-| `validate.py` | twelve checks: ideal-mirror limit, convergence, plasma-model asymptotics, slab limit, Hamaker limit, graphene–mirror ratio, literature values |
+| `validate.py` | thirteen checks: ideal-mirror limit, convergence, plasma-model asymptotics, slab limit, Hamaker limit, graphene–mirror ratio, literature values, and the 2007 sphere–membrane measurement |
+| `chen2007.py` | gold sphere vs light-switched silicon membrane, model against measured data |
+| `data/` | measured force changes digitised from Chen et al. (2007), with provenance |
 | `study.py` | material comparison, switching depth and the signal budget |
 | `results/` | generated figures, `summary.md` and the paper's equation images |
 | `paper/` | the paper (PDF) and its licence |
@@ -72,7 +90,7 @@ sheet density. Gate dielectric κ and thickness default to 20 and 2 nm.
 - A full multilayer (transfer-matrix) Lifshitz calculation of the composite plate stack
 - A gating scheme whose stored field energy does not swamp the signal
 - A heat budget Q_out closed well enough to reach the 10⁻⁴ bookkeeping level
-- Whether a single-cavity force measurement can confirm the predicted 3–5% switching depth in silicon first
+- A sphere–plate measurement with field-effect gating rather than light, at separations below 50 nm, to test the predicted switching depth where the cavity stack would operate
 
 ## Citing
 
